@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="디파이클럽로버스 마진표 및 가격 책정표 메인 페이지"
+  >
+  <title>디파이클럽로버스</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+
+  <button class="page-arrow page-arrow--prev" id="app-page-prev" type="button" aria-label="이전 페이지"><</button>
+  <button class="page-arrow page-arrow--next" id="app-page-next" type="button" aria-label="다음 페이지">></button>
+
+  <main class="app-pages">
+    <div class="app-page is-active" data-app-page="1">
+    <section class="hero">
+      <div class="hero__content">
+        <h1>디파이클럽로버스</h1>
+        <p class="hero__subcopy">마진표 및 가격 책정표</p>
+      </div>
+    </section>
+
+    <section class="fee-board" aria-label="플랫폼 수수료율">
+      <div class="fee-board__wrap">
+        <div class="fee-board__row fee-board__row--head">
+          <span>플랫폼</span>
+          <span>수수료율(%)</span>
+        </div>
+        <div class="fee-board__row">
+          <input class="fee-board__input fee-board__input--platform" type="text" value="무신사" aria-label="플랫폼 1">
+          <input class="fee-board__input fee-board__input--percent" type="text" inputmode="decimal" aria-label="무신사 수수료율">
+        </div>
+        <div class="fee-board__row">
+          <input class="fee-board__input fee-board__input--platform" type="text" value="에이블리" aria-label="플랫폼 2">
+          <input class="fee-board__input fee-board__input--percent" type="text" inputmode="decimal" aria-label="에이블리 수수료율">
+        </div>
+        <div class="fee-board__row">
+          <input class="fee-board__input fee-board__input--platform" type="text" value="크림" aria-label="플랫폼 3">
+          <input class="fee-board__input fee-board__input--percent" type="text" inputmode="decimal" aria-label="크림 수수료율">
+        </div>
+        <div class="fee-board__row">
+          <input class="fee-board__input fee-board__input--platform" type="text" value="자사몰" aria-label="플랫폼 4">
+          <input class="fee-board__input fee-board__input--percent" type="text" inputmode="decimal" aria-label="자사몰 수수료율">
+        </div>
+        <div class="fee-board__row">
+          <input class="fee-board__input fee-board__input--platform" type="text" value="오프라인" aria-label="플랫폼 5">
+          <input class="fee-board__input fee-board__input--percent" type="text" inputmode="decimal" aria-label="오프라인 수수료율">
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-selector" aria-label="플랫폼 선택">
+      <div class="platform-selector__wrap" id="platform-selector"></div>
+    </section>
+
+    <section class="discount-selector" aria-label="할인율 선택">
+      <div class="discount-selector__wrap" id="discount-selector"></div>
+    </section>
+
+    <section class="margin-table" aria-label="상품별 마진표">
+      <div class="margin-table__layout">
+        <aside class="column-toggle" aria-label="열 숨기기">
+          <div class="column-toggle__wrap" id="column-toggle"></div>
+        </aside>
+
+        <div class="margin-table__content">
+          <div class="margin-table__topbar">
+            <div class="tax-rate-selector" id="tax-rate-selector" aria-label="종소세 선택"></div>
+          </div>
+
+          <div class="margin-table__frame">
+            <div class="margin-table__wrap">
+              <div class="margin-table__scroll">
+                <table id="margin-table-grid">
+                  <thead>
+                    <tr>
+                      <th class="row-drag-header" scope="col" aria-label="행 이동"></th>
+                      <th scope="col" data-column-key="product">상품명</th>
+                      <th scope="col" data-column-key="retailPrice">정가</th>
+                      <th scope="col" data-column-key="price">판매가</th>
+                      <th scope="col" data-column-key="fee">수수료</th>
+                      <th scope="col" data-column-key="cost">원가</th>
+                      <th scope="col" data-column-key="costVat">원가(VAT)</th>
+                      <th scope="col" data-column-key="packaging">포장비</th>
+                      <th scope="col" data-column-key="delivery">택배비</th>
+                      <th scope="col" data-column-key="vat">부가세</th>
+                      <th scope="col" data-column-key="grossMargin">판매마진</th>
+                      <th scope="col" data-column-key="marginRate">마진율</th>
+                    <th scope="col" data-column-key="incomeTax">종소세</th>
+                    <th scope="col" data-column-key="operatingProfit">영업이익</th>
+                    <th scope="col" data-column-key="profitRate">이익률</th>
+                    <th scope="col" data-column-key="bepRoas">BEP ROAS</th>
+                    <th class="margin-delete-header" scope="col" aria-label="행 삭제"></th>
+                  </tr>
+                </thead>
+                <tbody id="margin-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <aside class="row-lock-rail" aria-label="행 고정">
+              <div class="row-lock-rail__body" id="row-lock-rail-body"></div>
+            </aside>
+          </div>
+
+          <div class="margin-table__actions">
+            <button class="margin-table__add" id="margin-add-row" type="button" aria-label="행 추가">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="snapshot-section" aria-label="저장한 내용">
+      <div class="snapshot-section__actions">
+        <button class="snapshot-save-button" id="margin-snapshot-save" type="button" aria-label="1페이지 표 저장">저장</button>
+      </div>
+      <div class="snapshot-section__boxes" id="snapshot-list"></div>
+      <div class="snapshot-section__preview" id="snapshot-preview"></div>
+    </section>
+
+    <section class="app-page app-page--secondary" data-app-page="2" aria-label="원가계산기">
+      <section class="hero hero--secondary">
+        <div class="hero__content">
+          <h1>원가계산기</h1>
+          <p class="hero__subcopy">COST CALCULATOR</p>
+        </div>
+      </section>
+
+      <section class="calculator-selector" aria-label="원가계산기 항목 선택">
+        <div class="calculator-selector__wrap">
+          <button class="calculator-selector__button is-active" type="button" data-calculator-tab="fabric">원단</button>
+          <button class="calculator-selector__button" type="button" data-calculator-tab="sewing">봉제</button>
+          <button class="calculator-selector__button" type="button" data-calculator-tab="printing">프린팅</button>
+          <button class="calculator-selector__button" type="button" data-calculator-tab="costing">원가계산</button>
+        </div>
+      </section>
+
+      <section class="calculator-panel" aria-label="원가계산 표">
+        <div class="calculator-sheet is-active" data-calculator-panel="fabric">
+          <div class="calculator-subtab">
+            <div class="calculator-subtab__wrap">
+              <button class="calculator-subtab__button is-active" type="button" data-fabric-subtab="body">몸판</button>
+              <button class="calculator-subtab__button" type="button" data-fabric-subtab="rib">립</button>
+            </div>
+          </div>
+
+          <div class="fabric-subpanel is-active" data-fabric-subpanel="body">
+            <div class="calculator-sheet__wrap">
+              <table class="calculator-table">
+                <thead>
+                  <tr>
+                    <th class="calculator-drag-header" scope="col" aria-label="행 이동"></th>
+                    <th scope="col">거래처</th>
+                    <th scope="col">원단</th>
+                    <th scope="col">KG당 YD</th>
+                  <th scope="col">YD</th>
+                  <th scope="col">단가</th>
+                  <th scope="col">YD/단가</th>
+                  <th class="calculator-delete-header" scope="col" aria-label="행 삭제"></th>
+                </tr>
+                </thead>
+                <tbody id="fabric-table-body"></tbody>
+              </table>
+            </div>
+            <div class="calculator-sheet__actions">
+              <button class="calculator-sheet__add" id="fabric-add-row" type="button" aria-label="몸판 행 추가">+</button>
+            </div>
+          </div>
+
+          <div class="fabric-subpanel" data-fabric-subpanel="rib">
+            <div class="calculator-sheet__wrap">
+              <table class="calculator-table">
+                <thead>
+                  <tr>
+                    <th class="calculator-drag-header" scope="col" aria-label="행 이동"></th>
+                    <th scope="col">거래처</th>
+                    <th scope="col">원단</th>
+                    <th scope="col">KG당 YD</th>
+                    <th scope="col">YD</th>
+                    <th scope="col">단가</th>
+                    <th scope="col">YD/단가</th>
+                    <th class="calculator-delete-header" scope="col" aria-label="행 삭제"></th>
+                  </tr>
+                </thead>
+                <tbody id="rib-table-body"></tbody>
+              </table>
+            </div>
+            <div class="calculator-sheet__actions">
+              <button class="calculator-sheet__add" id="rib-add-row" type="button" aria-label="립 행 추가">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calculator-sheet" data-calculator-panel="sewing">
+          <div class="calculator-sheet__wrap">
+            <table class="calculator-table">
+              <thead>
+                <tr>
+                  <th class="calculator-drag-header" scope="col" aria-label="행 이동"></th>
+                  <th scope="col">거래처</th>
+                  <th scope="col">품목</th>
+                  <th scope="col">요척-몸판</th>
+                  <th scope="col">요척-립</th>
+                  <th scope="col">단가</th>
+                  <th scope="col">비고</th>
+                  <th class="calculator-delete-header" scope="col" aria-label="행 삭제"></th>
+                </tr>
+              </thead>
+              <tbody id="sewing-table-body"></tbody>
+            </table>
+          </div>
+          <div class="calculator-sheet__actions">
+            <button class="calculator-sheet__add" id="sewing-add-row" type="button" aria-label="봉제 행 추가">+</button>
+          </div>
+        </div>
+        <div class="calculator-sheet" data-calculator-panel="printing">
+          <div class="calculator-sheet__wrap">
+            <table class="calculator-table">
+              <thead>
+                <tr>
+                  <th class="calculator-drag-header" scope="col" aria-label="행 이동"></th>
+                  <th scope="col">거래처</th>
+                  <th scope="col">디자인</th>
+                  <th scope="col">단가</th>
+                  <th class="calculator-delete-header" scope="col" aria-label="행 삭제"></th>
+                </tr>
+              </thead>
+              <tbody id="printing-table-body"></tbody>
+            </table>
+          </div>
+          <div class="calculator-sheet__actions">
+            <button class="calculator-sheet__add" id="printing-add-row" type="button" aria-label="프린팅 행 추가">+</button>
+          </div>
+        </div>
+
+        <div class="calculator-sheet" data-calculator-panel="costing">
+          <div class="calculator-sheet__wrap">
+            <table class="calculator-table calculator-table--costing">
+              <thead>
+                <tr>
+                  <th class="calculator-drag-header" scope="col" aria-label="행 이동"></th>
+                  <th scope="col">디자인</th>
+                  <th scope="col">원단</th>
+                  <th scope="col">요척 몸판</th>
+                  <th scope="col">요척 립</th>
+                  <th scope="col">프린팅</th>
+                  <th scope="col">봉제</th>
+                  <th scope="col">부자재</th>
+                  <th scope="col">합계</th>
+                  <th class="calculator-delete-header" scope="col" aria-label="행 삭제"></th>
+                </tr>
+              </thead>
+              <tbody id="costing-table-body"></tbody>
+            </table>
+          </div>
+          <div class="calculator-sheet__actions">
+            <button class="calculator-sheet__add" id="costing-add-row" type="button" aria-label="원가계산 행 추가">+</button>
+          </div>
+        </div>
+      </section>
+    </section>
+    <section class="app-page app-page--secondary" data-app-page="3" aria-label="발주표">
+      <section class="hero hero--secondary">
+        <div class="hero__content">
+          <h1>발주표</h1>
+          <p class="hero__subcopy">ORDER SHEET</p>
+        </div>
+      </section>
+
+      <section class="calculator-selector" aria-label="발주표 항목 선택">
+        <div class="calculator-selector__wrap">
+          <button class="calculator-selector__button is-active" type="button" aria-pressed="true" data-order-tab="fabric">원단</button>
+        </div>
+      </section>
+
+      <section class="calculator-panel" aria-label="발주표 내용">
+        <div class="calculator-sheet is-active" data-order-panel="fabric">
+          <div class="calculator-sheet__wrap order-sheet-form">
+            <div class="order-sheet-form__inner">
+              <div class="order-sheet-field">
+                <label class="order-sheet-field__label" for="order-fabric-item-select">품목선택</label>
+                <select class="calculator-input calculator-select order-sheet-select" id="order-fabric-item-select">
+                  <option value="반팔">반팔</option>
+                  <option value="레글런 롱슬리브">레글런 롱슬리브</option>
+                  <option value="반팔 롱슬리브">반팔 롱슬리브</option>
+                  <option value="후드 롱슬리브">후드 롱슬리브</option>
+                  <option value="롱슬리브">롱슬리브</option>
+                  <option value="오버핏 롱슬리브">오버핏 롱슬리브</option>
+                  <option value="맨투맨">맨투맨</option>
+                  <option value="링거티">링거티</option>
+                  <option value="여자 크롭티">여자 크롭티</option>
+                  <option value="보트넥 롱슬리브">보트넥 롱슬리브</option>
+                  <option value="보트넥 반팔">보트넥 반팔</option>
+                </select>
+              </div>
+
+              <div class="order-fabric-card order-fabric-card--split">
+                <div class="order-fabric-joined-meta" aria-label="원단 색상 입력">
+                  <div class="order-fabric-joined-meta__label">원단</div>
+                  <div class="order-fabric-joined-meta__label">색상</div>
+                  <input class="calculator-input order-fabric-joined-meta__input" id="order-fabric-body-name" type="text" aria-label="몸판 원단명">
+                  <input class="calculator-input order-fabric-joined-meta__input order-fabric-joined-meta__input--color" id="order-fabric-body-color" type="text" aria-label="몸판 색상">
+                  <input class="calculator-input order-fabric-joined-meta__input order-fabric-joined-meta__input--sleeve" id="order-fabric-sleeve-name" type="text" aria-label="소매 원단명" hidden>
+                  <input class="calculator-input order-fabric-joined-meta__input order-fabric-joined-meta__input--sleeve order-fabric-joined-meta__input--color" id="order-fabric-sleeve-color" type="text" aria-label="소매 색상" hidden>
+                  <input class="calculator-input order-fabric-joined-meta__input" id="order-fabric-rib-name" type="text" aria-label="립 원단명">
+                  <input class="calculator-input order-fabric-joined-meta__input order-fabric-joined-meta__input--color" id="order-fabric-rib-color" type="text" aria-label="립 색상">
+                </div>
+                <div class="order-fabric-meta">
+                  <div class="order-fabric-meta__field">
+                    <label class="order-fabric-meta__label" for="order-fabric-name">원단</label>
+                    <input class="calculator-input order-fabric-meta__input" id="order-fabric-name" type="text" aria-label="원단명">
+                  </div>
+                  <div class="order-fabric-meta__field">
+                    <label class="order-fabric-meta__label" for="order-fabric-color">색상</label>
+                    <input class="calculator-input order-fabric-meta__input" id="order-fabric-color" type="text" aria-label="색상">
+                  </div>
+                  <div class="order-fabric-meta__field order-fabric-meta__field--blank" aria-hidden="true"></div>
+                  <div class="order-fabric-meta__field order-fabric-meta__field--blank" aria-hidden="true"></div>
+                </div>
+                <table class="order-fabric-table" aria-label="원단 발주 계산표">
+                  <thead>
+                    <tr>
+                      <th colspan="4" id="order-fabric-header">반팔</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="order-fabric-meta-row">
+                      <th scope="row">원단</th>
+                      <td colspan="3">
+                        <input class="calculator-input order-fabric-inline-input" id="order-fabric-name-inline" type="text" aria-label="원단명">
+                      </td>
+                    </tr>
+                    <tr class="order-fabric-meta-row">
+                      <th scope="row">색상</th>
+                      <td colspan="3">
+                        <input class="calculator-input order-fabric-inline-input" id="order-fabric-color-inline" type="text" aria-label="색상">
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">수량</th>
+                      <td>
+                        <input class="calculator-input order-fabric-input" id="order-fabric-m-qty" type="text" inputmode="numeric" aria-label="M 수량">
+                      </td>
+                      <td>
+                        <input class="calculator-input order-fabric-input" id="order-fabric-l-qty" type="text" inputmode="numeric" aria-label="L 수량">
+                      </td>
+                      <td>
+                        <span class="order-fabric-display" id="order-fabric-total-qty">-</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">사이즈</th>
+                      <td id="order-fabric-size-label-1">M</td>
+                      <td id="order-fabric-size-label-2">L</td>
+                      <td id="order-fabric-size-total-label">합계</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">몸판</th>
+                      <td><span class="order-fabric-display" id="order-fabric-body-m">-</span></td>
+                      <td><span class="order-fabric-display" id="order-fabric-body-l">-</span></td>
+                      <td><span class="order-fabric-display" id="order-fabric-body-total">-</span></td>
+                    </tr>
+                    <tr id="order-fabric-sleeve-row" hidden>
+                      <th scope="row">소매</th>
+                      <td><span class="order-fabric-display" id="order-fabric-sleeve-m">-</span></td>
+                      <td><span class="order-fabric-display" id="order-fabric-sleeve-l">-</span></td>
+                      <td><span class="order-fabric-display" id="order-fabric-sleeve-total">-</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">립</th>
+                      <td><span class="order-fabric-display" id="order-fabric-rib-m">-</span></td>
+                      <td><span class="order-fabric-display" id="order-fabric-rib-l">-</span></td>
+                      <td><span class="order-fabric-display" id="order-fabric-rib-total">-</span></td>
+                    </tr>
+</tbody>
+                </table>
+              </div>
+              <div class="order-fabric-actions">
+                <button class="order-fabric-save-button order-fabric-save-button--ghost" id="order-fabric-undo-page3" type="button">이전</button>
+                <button class="order-fabric-save-button" id="order-fabric-save-page3" type="button">저장</button>
+              </div>
+            </div>
+          </div>
+
+              <section class="order-request-sheet" aria-label="발주서">
+                <div class="order-request-sheet__controls">
+                  <div class="order-request-sheet__presets">
+                    <button class="order-request-sheet__preset-button" id="order-request-preset-youngjin" type="button">영진섬유</button>
+                  </div>
+                  <div class="order-request-sheet__actions">
+                    <button class="order-request-sheet__preset-button order-request-sheet__preset-button--danger" id="order-request-reset" type="button">초기화</button>
+                  </div>
+                </div>
+
+                <div class="order-request-sheet__paper">
+                  <header class="order-request-sheet__header">
+                    <h2>발주서</h2>
+                  </header>
+
+                  <div class="order-request-sheet__top">
+                    <div class="order-request-sheet__recipient">
+                      <div class="order-request-sheet__recipient-line">
+                        <input class="order-request-sheet__recipient-input" id="order-request-vendor" type="text" aria-label="거래처명">
+                        <span>귀하</span>
+                      </div>
+                      <p class="order-request-sheet__date">
+                        발주요청일 :
+                        <span id="order-request-date"></span>
+                      </p>
+                    </div>
+
+                    <table class="order-request-sheet__company" aria-label="발주서 공급자 정보">
+                      <tbody>
+                        <tr>
+                          <th scope="row">상호</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-name" type="text" aria-label="상호"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">사업자번호</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-business-number" type="text" aria-label="사업자번호"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">대표자명</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-ceo" type="text" aria-label="대표자명"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">주소</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-address" type="text" aria-label="주소"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">담당자</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-manager" type="text" aria-label="담당자"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">담당자 번호</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-manager-phone" type="text" aria-label="담당자 번호"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">세금계산서 발행주소</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-tax-email" type="text" aria-label="세금계산서 발행주소"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">업태/종목</th>
+                          <td><input class="order-request-sheet__company-input" id="order-company-business-type" type="text" aria-label="업태 종목"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <table class="order-request-sheet__table" aria-label="발주 원단 목록">
+                    <colgroup>
+                      <col style="width: 24%;">
+                      <col style="width: 14%;">
+                      <col style="width: 8%;">
+                      <col style="width: 38%;">
+                      <col style="width: 16%;">
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col">원단명</th>
+                        <th scope="col">색상</th>
+                        <th scope="col">야드(YD)</th>
+                        <th scope="col">배송지</th>
+                        <th scope="col">배송지번호</th>
+                      </tr>
+                    </thead>
+                    <tbody id="order-request-table-body"></tbody>
+                  </table>
+                </div>
+
+                <div class="order-request-sheet__footer-actions">
+                  <button class="snapshot-save-button" id="order-sheet-save" type="button">저장</button>
+                </div>
+
+                <div class="order-sheet-snapshot-section">
+                  <div class="snapshot-section__boxes" id="order-sheet-snapshot-list"></div>
+                  <div class="order-sheet-snapshot-preview" id="order-sheet-snapshot-preview"></div>
+                </div>
+              </section>
+        </div>
+
+        <div class="calculator-sheet" data-order-panel="sewing">
+          <div class="calculator-sheet__wrap order-sheet-placeholder">
+            <div class="order-sheet-placeholder__inner">
+              <strong>봉제</strong>
+              <p>이 영역은 다음 단계에서 봉제 발주표 내용으로 이어서 확장할 수 있도록 준비해뒀습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calculator-sheet" data-order-panel="printing">
+          <div class="calculator-sheet__wrap order-sheet-placeholder">
+            <div class="order-sheet-placeholder__inner">
+              <strong>프린팅</strong>
+              <p>이 영역은 다음 단계에서 프린팅 발주표 내용으로 이어서 확장할 수 있도록 준비해뒀습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <button class="saved-sheets-launch is-active" id="saved-sheets-open-legacy" type="button" aria-label="저장한 내용 보기">저장한 내용 보기</button>
+  <button class="floating-save is-active" id="margin-snapshot-save-legacy" type="button" aria-label="1페이지 표 저장">저장</button>
+
+  <div class="snapshot-modal" id="snapshot-modal-legacy" hidden>
+    <div class="snapshot-modal__backdrop" data-snapshot-close></div>
+    <div class="snapshot-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="snapshot-modal-title-legacy">
+      <div class="snapshot-modal__header">
+        <h2 class="snapshot-modal__title" id="snapshot-modal-title-legacy">저장한 내용</h2>
+        <button class="snapshot-modal__close" id="snapshot-modal-close-legacy" type="button" aria-label="저장한 내용 닫기">닫기</button>
+      </div>
+      <div class="snapshot-modal__body">
+        <div class="snapshot-modal__list" id="snapshot-list-legacy"></div>
+        <div class="snapshot-modal__preview" id="snapshot-preview-legacy"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
